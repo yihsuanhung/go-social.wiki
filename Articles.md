@@ -138,3 +138,362 @@ flowchart TD
     C -->|Yes| D[[Update record<br>total count += 1<br>today's count = 1<br>.]]
 		C --> |No| F[[Update record<br>total count += 1<br>today's count += 1<br>.]]
     B --->|No| E[[Create record<br>total count = 1<br>today's count = 1<br>.]]
+
+# API
+
+## Articles
+
+- **GET** `/articles` — Get articles at once
+    
+    **Permission**
+    
+    - `permission(view, articles)`
+    
+    **Parameters**
+    
+    | page | number | query | page number, default: 1 |
+    | --- | --- | --- | --- |
+    | size | number | query | page size, default: 10 |
+    | q | string | query | text search |
+    | scope | string | query | text search scope, should be title, content, or all. Default all. |
+    | from | string | query | calendar filter |
+    | to | string | query | calendar filter |
+    | tags | string | query | tag filter, if there are many tags to filter, use duplicated parameters, e.g. /articles?tags=tag1&tags=tag2&tags=tag3 |
+    | order | string | query | the order of the articles, should be "desc" or "asc". "desc" means reverse chronological order and "asc" means chronological order. default is "desc." |
+    
+    **Response**
+    
+    - **200** Success
+        
+        ```tsx
+        [
+        	{ Article }, { Article }, ...
+        ]
+        ```
+        
+    - **400** Invalid parameters
+    
+- **GET** `/articles/{id}` — Get one by ID, return Article
+    
+    **Permission**
+    
+    - `permission(view, articles)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — Article ID
+    
+    **Response**
+    
+    - **200** Success
+        
+        ```tsx
+        { Article }
+        ```
+        
+    - **404** Article not found
+    
+- **POST** `/articles` — Create an article
+    
+    **Permission**
+    
+    - `permission(edit, articles)`
+    
+    **Parameters**
+    
+    - **body*** *(body)* — Article data to create
+        
+        ```tsx
+        {
+        	title: string;
+        	...
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **200** Success
+        
+        ```tsx
+        { Article }
+        ```
+        
+    - **400** Invalid parameter (body error)
+    
+- **PUT** `/articles/{id}` — Update an article
+    
+    **Permission**
+    
+    - `permission(edit, articles)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — Article ID to update
+    - **body*** *(body)* — Article data to update
+    
+    **Response**
+    
+    - **200** Success
+        
+        ```tsx
+        { Article }
+        ```
+        
+    - **400** Invalid parameters (body error)
+    - **404** Article not found
+    
+- **DELETE** `/articles/{id}` — Delete an article
+    
+    **Permission**
+    
+    - `permission(edit, articles)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — Article ID to delete
+    
+    **Response**
+    
+    - **204** Success
+    - **404** Article not found
+    
+- **GET** `/articles/metadata/{id}` — Get visitors and traffic statistics
+    
+    **Permission**
+    
+    - `permission(view, article-meta)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — user ID
+    
+    **Response**
+    
+    - **200** Success
+    
+        ```tsx
+        { Visitor }
+        ```
+    
+    - **404** Article not found
+    
+- **POST** `/articles/like` — Like this article
+    
+    **Permission**
+    
+    - `permission(edit, likes)`
+    
+    **Parameters**
+    
+    - **body*** *(body)*
+        
+        ```tsx
+        {
+        	article: string; // article ID
+        	visitor: string; // visitor ID
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **204** Success
+    - **400** Invalid parameter
+    - **500**
+    
+- **POST** `/articles/reset-like` — Reset "like" status of this article
+    
+    **Permission**
+    
+    - `permission(edit, likes)`
+    
+    **Parameters**
+    
+    - **body*** *(body)*
+        
+        ```tsx
+        {
+        	article: string; // article ID
+        	visitor: string; // visitor ID
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **204** Success
+    - **400** Invalid parameter
+    
+
+## Comments
+
+TBD: 權限控制
+
+- **GET** `/articles/{article-id}/comments` — Get all comments by article ID
+    
+    **Permission**
+    
+    - `permission(view, comments)`
+    
+    **Parameters**
+    
+    - **article id*** `string` *(path)* — article ID to list all comment
+    
+    **Response**
+    
+    - **200** Success
+        
+        ```tsx
+        [ 
+        	{ Comment }, { Comment }, ...
+        ]
+        ```
+        
+    - **404** Article not found
+    
+- **POST** `/articles/{article-id}/comments` — Create a new comment
+    
+    **Permission**
+    
+    - `permission(edit, comments)`
+    
+    **Parameters**
+    
+    - **article id*** `string` *(path)* — article ID to list all comment
+    - **body*** *(body)*
+        
+        ```tsx
+        {
+        	comment: string;
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **204** Success
+    - **400** Invalid parameter
+    - **404** Article not found
+    
+- **PUT** `/articles/{article-id}/comments/{comment-id}` — Update a comment
+    
+    **Permission**
+    
+    - `permission(edit, comments)`
+    
+    **Parameters**
+    
+    - **article id*** `string` *(path)* — Article ID to delete
+    - **comment id*** `string` *(path)* — Comment ID to update
+    - **body*** *(body)*
+        
+        ```tsx
+        {
+        	comment: string;
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **204** Success
+    - **400** Invalid parameter
+    - **404** Article or tag not found
+    
+- **DELETE** `/articles/{article-id}/comments/{comment-id}` — Delete a comment
+    
+    **Permission**
+    
+    - `permission(edit, comments)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — Article ID
+    - **comment id*** `string` *(path)* — Comment ID to delete
+    
+    **Response**
+    
+    - **204** Success
+    - **404** Article or tag not found
+
+## Tags
+
+- **GET** `/articles/tags` — Get all tags at once
+    
+    **Permission**
+    
+    - `permission(view, articles)`
+    
+    **Response**
+    
+    - **200** Success
+        
+        ```tsx
+        [ 
+        	{ Tag }, { Tag }, ...
+        ]
+        ```
+        
+    
+- **POST** `/articles/tags` — Create a new tag
+    
+    **Permission**
+    
+    - `permission(edit, articles)`
+    
+    **Parameters**
+    
+    - **body*** *(body)*
+        
+        ```tsx
+        {
+        	name: string;
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **204** Success
+    - **400** Invalid parameter
+    
+- **PUT** `/articles/tags/{id}` — Update a tag
+    
+    **Permission**
+    
+    - `permission(edit, articles)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — Article ID to delete
+    - **body*** *(body)*
+        
+        ```tsx
+        {
+        	name: string;
+        }
+        ```
+        
+    
+    **Response**
+    
+    - **204** Success
+    - **400** Invalid parameter
+    - **404** Tag not found
+    
+- **DELETE** `/articles/tags/{id}` — Delete a tag
+    
+    **Permission**
+    
+    - `permission(edit, articles)`
+    
+    **Parameters**
+    
+    - **id*** `string` *(path)* — Tag ID to delete
+    
+    **Response**
+    
+    - **204** Success
+    - **404** Article not found
+
