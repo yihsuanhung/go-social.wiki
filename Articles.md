@@ -139,6 +139,8 @@ flowchart TD
 		C --> |No| F[[Update record<br>total count += 1<br>today's count += 1<br>.]]
     B --->|No| E[[Create record<br>total count = 1<br>today's count = 1<br>.]]
 
+```
+
 # API
 
 ## Articles
@@ -496,4 +498,3 @@ TBD: 權限控制
     
     - **204** Success
     - **404** Article not found
-
