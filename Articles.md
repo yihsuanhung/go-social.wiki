@@ -64,52 +64,55 @@ Below, there is a comments section where users can leave comments and see others
 
 Relationship between Articles and Tags
 
-| id         | id     | PK  |                  |
-| ---------- | ------ | --- | ---------------- |
-| article id | id     | FK  |                  |
-| tag id     | id     | FK  |                  |
+
+| Field | Type | Key | Misc |
+| --- | --- | --- | --- |
+| id | id | PK |  |
+| article id | id | FK |  |
+| tag id | id | FK |  |
 
 ## Tag
 
-| id   | id     | PK  |      |
-| ---- | ------ | --- | ---- |
-| name | string |     |      |
-| color| string |     |      |
+| Field | Type | Key | Misc |
+| --- | --- | --- | --- |
+| id | id | PK |  |
+| name | string |  |  |
+| color | string |  |  |
 
 ## Like
 
-| id         | id     | PK  |      |
-| ---------- | ------ | --- | ---- |
-| article id | id     | FK  |      |
-| user       | id     | FK  | user id |
+| Field | Type | Key | Misc |
+| --- | --- | --- | --- |
+| id | id | PK |  |
+| article id | id | FK |  |
+| user | id | FK | user id |
 
 ## Comment
 
-| id         | id     | PK  |         |
-| ---------- | ------ | --- | ------- |
-| article id | id     | FK  |         |
-| user id    | id     | FK  |         |
-| is updated | boolean|     | init: X, after updated: O |
-| content    | string |     |         |
+| Field | Type | Key | Misc |
+| --- | --- | --- | --- |
+| id | id | PK |  |
+| article id | id | FK |  |
+| user id | id | FK |  |
+| is updated | boolean |  | init: X, after updated: O |
+| content | string |  |  |
 
 ## User
 
-| id |       |     |     |
-| -- | ----- | --- | --- |
-|    |       |     |     |
-|    |       |     |     |
-|    |       |     |     |
-|    |       |     |     |
+| Field | Type | Key | Misc |
+| --- | --- | --- | --- |
+| id |  |  |  |
 
 ## Visited User
 
-| id             | id     | PK  |      |
-| -------------- | ------ | --- | ---- |
-| host user id   | id     | FK  | user id |
-| visitor user id| id     | FK  | user id (visitor id) |
-| last visited at| date   |     | 2023-01-01 |
-| today’s count  | number |     |      |
-| total count    | number |     |      |
+| Field | Type | Key | Misc |
+| --- | --- | --- | --- |
+| id | id | PK |  |
+| host user id | id | FK | user id |
+| visitor user id | id | FK | user id (visitor id) |
+| last visited at | date |  | 2023-01-01 |
+| today’s count | number |  |  |
+| total count | number |  |  |
 
 Explain: 
 
