@@ -133,11 +133,11 @@ If the user is not logged in, use a reserved ID, such as `unregistered_user`, an
 
 ```mermaid
 flowchart TD
-    A([Visitor]) --> B{Visitor ID<br> in table?<br>.}
+    A([Visitor]) --> B{Visitor ID<br> in table?}
     B -->|Yes| C{Today's first time?}
-    C -->|Yes| D[[Update record<br>total count += 1<br>today's count = 1<br>.]]
-		C --> |No| F[[Update record<br>total count += 1<br>today's count += 1<br>.]]
-    B --->|No| E[[Create record<br>total count = 1<br>today's count = 1<br>.]]
+    C -->|Yes| D[[Update record<br>total count += 1<br>today's count = 1]]
+		C --> |No| F[[Update record<br>total count += 1<br>today's count += 1]]
+    B --->|No| E[[Create record<br>total count = 1<br>today's count = 1]]
 
 ```
 
