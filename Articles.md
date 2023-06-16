@@ -148,7 +148,7 @@ flowchart TD
 
 ## Articles
 
-- **GET** `/articles` — Get articles at once
+- **`GET`** `/articles` — Get articles at once
     
     **Permission**
     
