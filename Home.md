@@ -1,10 +1,7 @@
 
 
-Welcome to the go-social wiki!
+Welcome to the GoSocial🔥 wiki, a collection of information and design details of the GoSocial app.
 
-This is a social platform built with Go and TypeScript/React.
-
-Please starts with following pages.
-
+# Table of Contents
 - [Articles](https://github.com/yihsuanhung/go-social/wiki/Articles)
 
