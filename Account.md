@@ -67,6 +67,18 @@ registration date | date |   |   |   |  
 last login date | date |   |   |   |  
 
 
+<h2>Account</h2>
+
+
+Field | Type | Key | Required | Unique | Misc
+-- | -- | -- | -- | -- | --
+id | id | PK | ✅ |   |  
+user id | id | FK | ✅ |   |  
+token | string |   | ✅ | ✅ | required
+
+
+
+
 <h1>註冊流程</h1>
 <ol>
 <li>填個人資料
