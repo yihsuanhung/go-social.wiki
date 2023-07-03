@@ -7,5 +7,5 @@ Welcome to the GoSocial🔥 wiki, a collection of information and design details
   - [Articles](https://github.com/yihsuanhung/go-social/wiki/Articles)
   - Albums
 - Architecture
-  - [Account]()
+  - [Account](https://github.com/yihsuanhung/go-social/wiki/Account)
 
